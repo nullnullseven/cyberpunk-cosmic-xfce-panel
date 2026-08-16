@@ -1,0 +1,296 @@
+/* *
+ * Inspo:
+ * https://github.com/raven2cz/dotfiles/blob/main/.config/gtk-3.0/gtk.css
+ * https://github.com/diws1/xfce-rice/blob/main/.config/gtk-3.0/gtk.css
+ * https://docs.xfce.org/xfce/xfce4-panel/theming
+ * ChatGPT
+ * */
+
+/* *
+ * HOW TO INSPECT CSS ELEMENTS IN THE XFCE4-PANEL
+ * 1. Kill the panel with `xfce4-panel -q`
+ * 2. Run it with DEBUG: `GTK_DEBUG=interactive xfce4-panel`
+ * */
+
+
+
+/* ===== ПАНЕЛЬ — космический вакуум в единой рамке ===== */
+.xfce4-panel {
+    background-color: rgba(8, 5, 24, 0.35);
+    background-image: linear-gradient(
+        to right,
+        rgba(123, 47, 247, 0.1) 0%,
+        rgba(8, 5, 24, 0.1) 15%,
+        rgba(8, 5, 24, 0.1) 85%,
+        rgba(0, 245, 255, 0.05) 100%
+    );
+    border: 1px solid rgba(0, 245, 255, 0.09);
+    border-radius: 14px;
+    box-shadow:
+        0 6px 24px rgba(123, 47, 247, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    font-family: "Consolas";
+    font-size: 14px;
+    padding: 5px 10px;
+    margin: 6px 10px 0px 10px;
+    color: #cfe8ff;
+}
+
+/* ===== TASKLIST — окна как орбитальные станции ===== */
+.xfce4-panel .tasklist {
+    background-color: rgba(10, 6, 30, 0.25);
+    background-image: linear-gradient(
+        135deg,
+        rgba(123, 47, 247, 0.12),
+        rgba(0, 245, 255, 0.06)
+    );
+    border: 1px solid rgba(0, 245, 255, 0.35);
+    border-radius: 16px;          /* чуть меньше, лучше масштабируется */
+    padding: 2px 4px;
+    margin: 0 6px;
+    box-shadow: 0 0 10px rgba(0, 245, 255, 0.15) inset;
+}
+
+.xfce4-panel .tasklist button {
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid rgba(160, 110, 255, 0.35);
+    border-radius: 18px;          /* меньше радиус = меньше «уплывание» */
+    margin: 1px 2px;
+    padding: 2px 5px;             /* симметричнее и меньше */
+    min-height: 0;                /* убрали жёсткий min-height */
+    min-width: 0;
+    color: #d8c9ff;
+    transition: all 220ms ease-in-out;
+}
+
+/* Важно: центрируем содержимое кнопки */
+.xfce4-panel .tasklist button > box,
+.xfce4-panel .tasklist button box {
+    margin: 0;
+    padding: 0;
+}
+
+.xfce4-panel .tasklist button image {
+    padding: 0;
+    margin: 0 3px 0 0;            /* небольшой отступ только если есть label */
+}
+
+/* Если иконки без текста (или текст скрыт) — убираем отступ совсем */
+.xfce4-panel .tasklist button.image-button image,
+.xfce4-panel .tasklist button:not(:has(label)) image {
+    margin: 0 !important;
+}
+
+.xfce4-panel .tasklist button label {
+    font-size: 12px;
+    text-shadow: 0 0 4px rgba(160, 110, 255, 0.5);
+    margin: 0;
+    padding: 0;
+}
+
+.tasklist button:hover {
+    border-color: #ffd76a;
+    background-color: rgba(255, 215, 106, 0.08);
+    box-shadow: 0 0 8px rgba(255, 215, 106, 0.45);
+    color: #fff4d6;
+}
+
+.tasklist button:checked {
+    background-image: linear-gradient(
+        135deg,
+        rgba(123, 47, 247, 0.4),
+        rgba(0, 245, 255, 0.25)
+    );
+    border-color: #00f5ff;
+    box-shadow: 0 0 12px rgba(0, 245, 255, 0.45);
+    color: #ffffff;
+}
+
+/* ===== ВСЕ КНОПКИ (не tasklist) — мини-планеты ===== */
+.xfce4-panel button {
+    background-color: rgba(0, 0, 0, 0);
+    background-image: none;
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-radius: 10px;
+    margin: 2px 3px;
+    padding: 6px 6px;
+    min-height: 30px;
+    min-width: 18px;
+    color: rgba(210, 235, 255, 0.9);
+    transition: all 200ms ease-in-out;
+}
+
+button:hover {
+    border-color: #3d8dff;
+    box-shadow: 0 0 8px rgba(61, 141, 255, 0.45);
+    color: #ffffff;
+}
+
+button:checked {
+    background-color: rgba(123, 47, 247, 0.22);
+    border-color: #7b2ff7;
+    box-shadow: 0 0 10px rgba(123, 47, 247, 0.5);
+    color: #ffffff;
+}
+
+/* ===== PAGER / SWITCHER — рабочие столы как кольца Сатурна ===== */
+.xfce4-panel .pager,
+.xfce4-panel #pager {
+    background-color: rgba(255, 215, 106, 0.05);
+    border: 1px solid rgba(255, 215, 106, 0.3);
+    border-radius: 16px;
+    padding: 2px 5px;
+    margin: 0 8px;
+}
+
+.xfce4-panel .pager button,
+.xfce4-panel #pager button {
+    padding: 4px 4px;
+    min-width: 14px;
+    margin: 2px 1px;
+    border-radius: 50%;
+    border-color: rgba(255, 215, 106, 0.4);
+}
+
+.xfce4-panel .pager button label,
+.xfce4-panel #pager button label {
+    font-size: 11px;
+    color: #ffe9b8;
+}
+
+.xfce4-panel .pager button:checked,
+.xfce4-panel #pager button:checked {
+    background-color: rgba(255, 215, 106, 0.25);
+    border-color: #ffd76a;
+    box-shadow: 0 0 8px rgba(255, 215, 106, 0.5);
+}
+
+/* ===== ЧАСЫ — пульсар в центре внимания ===== */
+#clock-button {
+    background-color: rgba(0, 0, 0, 0);
+    background-image: radial-gradient(
+        circle at 30% 30%,
+        rgba(0, 245, 255, 0.15),
+        rgba(123, 47, 247, 0.1) 70%
+    );
+    border: 1px solid #00f5ff;
+    border-radius: 12px;
+    padding: 6px 16px;
+    margin: 2px 6px;
+    color: #7df9ff;
+    min-width: unset;
+    box-shadow: 0 0 10px rgba(0, 245, 255, 0.35);
+    transition: all 250ms ease-in-out;
+}
+
+#clock-button:hover {
+    background-color: rgba(0, 245, 255, 0.1);
+    box-shadow: 0 0 16px rgba(0, 245, 255, 0.6);
+    color: #ffffff;
+}
+
+#clock-button:checked {
+    background-color: rgba(0, 245, 255, 0.2);
+    box-shadow: 0 0 18px rgba(0, 245, 255, 0.7);
+}
+
+#clock-button label {
+    font-size: 15px;
+    font-weight: 600;
+    text-shadow: 0 0 1px rgba(0, 245, 255, 0.7);
+}
+
+/* ===== Лаунчер (Qubes меню) — портал / чёрная дыра ===== */
+#launcher-arrow {
+    background-color: rgba(123, 47, 247, 0.08);
+    border: 1px solid rgba(123, 47, 247, 0.4);
+    border-radius: 14px;
+    padding: 0;
+    margin: 2px 4px;
+    box-shadow: 0 0 8px rgba(123, 47, 247, 0.15) inset;
+    transition: all 220ms ease-in-out;
+}
+
+#launcher-arrow image {
+    padding: 6px 10px;
+    margin: 0;
+    border-radius: 50%;
+    -gtk-icon-transform: scale(1.05);
+}
+
+#launcher-arrow:hover {
+    border-color: #7b2ff7;
+    background-color: rgba(123, 47, 247, 0.18);
+    box-shadow: 0 0 14px rgba(123, 47, 247, 0.6);
+}
+
+/* ===== Системный трей — стыковочный отсек ===== */
+#tray,
+.xfce4-panel .systray,
+.xfce4-panel .systray-box,
+.xfce4-panel box#tray {
+    spacing: 4px;
+    background-color: rgba(10, 6, 30, 0.35) !important;
+    background-image: linear-gradient(
+        135deg,
+        rgba(123, 47, 247, 0.12),
+        rgba(0, 245, 255, 0.08)
+    ) !important;
+    border: 1.5px solid rgba(160, 110, 255, 0.7) !important;
+    border-radius: 12px !important;
+    padding: 3px 6px;
+    margin: 2px 4px;
+    box-shadow:
+        0 0 10px rgba(160, 110, 255, 0.35),
+        0 0 6px rgba(0, 245, 255, 0.25) inset !important;
+}
+
+#tray button {
+    background-color: rgba(0, 0, 0, 0);
+    border: 1px solid rgba(0, 245, 255, 0.25);
+    border-radius: 9px;
+    margin: 2px 2px;
+    padding: 3px 5px;
+    min-height: 26px;
+    min-width: 26px;
+    transition: all 200ms ease-in-out;
+}
+
+#tray button:hover {
+    border-color: #00f5ff;
+    box-shadow: 0 0 8px rgba(0, 245, 255, 0.5);
+}
+
+#tray button:checked {
+    background-color: rgba(0, 245, 255, 0.2);
+    border-color: #00f5ff;
+}
+
+#tray button image {
+    padding: 0;
+    margin: 0;
+}
+
+/* ===== Плагин-иконки ===== */
+#pulseaudio-button image {
+    -gtk-icon-transform: scale(0.8);
+}
+
+#xfce4-power-manager-plugin image {
+    -gtk-icon-transform: scale(0.75);
+}
+
+/* ===== Разделитель — след кометы ===== */
+separator {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(0, 245, 255, 0),
+        rgba(0, 245, 255, 0.6),
+        rgba(123, 47, 247, 0.4),
+        rgba(0, 245, 255, 0)
+    );
+    min-width: 1px;
+    margin: 0 6px;
+    border-radius: 2px;
+}
